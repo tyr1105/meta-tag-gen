@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Meta标签生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1 class="logo">🏷️ HTML Meta标签生成器</h1>
+      <div class="header-actions">
+        <select id="presetSelect" class="preset-select">
+          <option value="">-- 选择预设模板 --</option>
+          <option value="blog">📝 博客文章</option>
+          <option value="product">🛒 产品页面</option>
+          <option value="landing">🚀 着陆页</option>
+          <option value="docs">📖 文档页面</option>
+        </select>
+        <button id="importBtn" class="btn btn-secondary" title="导入HTML源码">📥 导入</button>
+        <button id="themeToggle" class="btn btn-icon" title="切换主题">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="tabs">
+      <button class="tab active" data-tab="basic">📋 基础标签</button>
+      <button class="tab" data-tab="opengraph">🔗 Open Graph</button>
+      <button class="tab" data-tab="twitter">🐦 Twitter Card</button>
+      <button class="tab" data-tab="structured">🧩 结构化数据</button>
+      <button class="tab" data-tab="preview">👁️ 预览</button>
+      <button class="tab" data-tab="output">💻 代码输出</button>
+    </div>
+
+    <!-- 基础标签 -->
+    <section id="tab-basic" class="tab-content active">
+      <div class="form-group">
+        <label for="metaTitle">标题 (Title) <span class="char-count" id="titleCount">0</span></label>
+        <input type="text" id="metaTitle" placeholder="页面标题，建议60字符以内" maxlength="200">
+      </div>
+      <div class="form-group">
+        <label for="metaDesc">描述 (Description) <span class="char-count" id="descCount">0</span><span class="warn" id="descWarn"></span></label>
+        <textarea id="metaDesc" rows="3" placeholder="页面描述，建议160字符以内" maxlength="500"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="metaKeywords">关键词 (Keywords)</label>
+        <input type="text" id="metaKeywords" placeholder="多个关键词用逗号分隔">
+      </div>
+      <div class="form-group">
+        <label for="metaAuthor">作者 (Author)</label>
+        <input type="text" id="metaAuthor" placeholder="页面作者">
+      </div>
+      <div class="form-row">
+        <div class="form-group half">
+          <label>Robots - 索引</label>
+          <select id="robotsIndex">
+            <option value="index">index（允许索引）</option>
+            <option value="noindex">noindex（禁止索引）</option>
+          </select>
+        </div>
+        <div class="form-group half">
+          <label>Robots - 跟踪</label>
+          <select id="robotsFollow">
+            <option value="follow">follow（允许跟踪）</option>
+            <option value="nofollow">nofollow（禁止跟踪）</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="canonicalUrl">规范链接 (Canonical URL)</label>
+        <input type="url" id="canonicalUrl" placeholder="https://example.com/page">
+      </div>
+      <div class="form-group">
+        <label for="viewport">Viewport</label>
+        <input type="text" id="viewport" value="width=device-width, initial-scale=1.0">
+      </div>
+      <div class="form-group">
+        <label for="charset">字符编码 (Charset)</label>
+        <select id="charset">
+          <option value="UTF-8" selected>UTF-8</option>
+          <option value="GBK">GBK</option>
+          <option value="GB2312">GB2312</option>
+          <option value="ISO-8859-1">ISO-8859-1</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Open Graph -->
+    <section id="tab-opengraph" class="tab-content">
+      <div class="form-group">
+        <label for="ogTitle">og:title</label>
+        <input type="text" id="ogTitle" placeholder="Open Graph 标题（留空则使用基础标题）">
+      </div>
+      <div class="form-group">
+        <label for="ogDesc">og:description</label>
+        <textarea id="ogDesc" rows="2" placeholder="Open Graph 描述（留空则使用基础描述）"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="ogImage">og:image</label>
+        <input type="url" id="ogImage" placeholder="https://example.com/image.jpg（推荐 1200x630）">
+        <div id="ogImagePreview" class="image-preview"></div>
+      </div>
+      <div class="form-group">
+        <label for="ogUrl">og:url</label>
+        <input type="url" id="ogUrl" placeholder="https://example.com/page（留空则使用 Canonical URL）">
+      </div>
+      <div class="form-row">
+        <div class="form-group half">
+          <label for="ogType">og:type</label>
+          <select id="ogType">
+            <option value="website">website</option>
+            <option value="article">article</option>
+            <option value="product">product</option>
+            <option value="profile">profile</option>
+            <option value="book">book</option>
+            <option value="music.song">music.song</option>
+            <option value="video.movie">video.movie</option>
+          </select>
+        </div>
+        <div class="form-group half">
+          <label for="ogLocale">og:locale</label>
+          <select id="ogLocale">
+            <option value="zh_CN">zh_CN（简体中文）</option>
+            <option value="zh_TW">zh_TW（繁体中文）</option>
+            <option value="en_US">en_US（英语）</option>
+            <option value="ja_JP">ja_JP（日语）</option>
+            <option value="ko_KR">ko_KR（韩语）</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ogSiteName">og:site_name</label>
+        <input type="text" id="ogSiteName" placeholder="网站名称">
+      </div>
+    </section>
+
+    <!-- Twitter Card -->
+    <section id="tab-twitter" class="tab-content">
+      <div class="form-group">
+        <label for="twitterCard">twitter:card</label>
+        <select id="twitterCard">
+          <option value="summary">summary</option>
+          <option value="summary_large_image">summary_large_image</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="twitterTitle">twitter:title</label>
+        <input type="text" id="twitterTitle" placeholder="Twitter 标题（留空则使用基础标题）">
+      </div>
+      <div class="form-group">
+        <label for="twitterDesc">twitter:description</label>
+        <textarea id="twitterDesc" rows="2" placeholder="Twitter 描述（留空则使用基础描述）"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="twitterImage">twitter:image</label>
+        <input type="url" id="twitterImage" placeholder="https://example.com/twitter-image.jpg">
+        <div id="twitterImagePreview" class="image-preview"></div>
+      </div>
+      <div class="form-group">
+        <label for="twitterSite">twitter:site</label>
+        <input type="text" id="twitterSite" placeholder="@username">
+      </div>
+    </section>
+
+    <!-- 结构化数据 -->
+    <section id="tab-structured" class="tab-content">
+      <div class="form-group">
+        <label for="jsonLdType">JSON-LD 类型</label>
+        <select id="jsonLdType">
+          <option value="">-- 不生成 --</option>
+          <option value="WebSite">WebSite（网站）</option>
+          <option value="Article">Article（文章）</option>
+          <option value="Product">Product（产品）</option>
+          <option value="FAQPage">FAQPage（常见问题）</option>
+          <option value="Organization">Organization（组织）</option>
+          <option value="Person">Person（个人）</option>
+        </select>
+      </div>
+      <div id="jsonLdFields"></div>
+      <div class="form-group">
+        <label>生成的 JSON-LD</label>
+        <pre id="jsonLdOutput" class="code-preview">{}</pre>
+      </div>
+    </section>
+
+    <!-- 预览 -->
+    <section id="tab-preview" class="tab-content">
+      <h3 class="section-title">🔍 Google 搜索结果预览</h3>
+      <div id="googlePreview" class="preview-card google-preview"></div>
+
+      <h3 class="section-title">🐦 Twitter Card 预览</h3>
+      <div id="twitterPreview" class="preview-card twitter-preview"></div>
+
+      <h3 class="section-title">📱 Facebook / 微信 / 飞书 分享预览</h3>
+      <div id="facebookPreview" class="preview-card facebook-preview"></div>
+    </section>
+
+    <!-- 代码输出 -->
+    <section id="tab-output" class="tab-content">
+      <div class="output-header">
+        <h3>生成的 HTML &lt;head&gt; 代码</h3>
+        <button id="copyAllBtn" class="btn btn-primary">📋 复制全部</button>
+      </div>
+      <pre id="codeOutput" class="code-output"></pre>
+      <div class="output-sections">
+        <div class="output-section">
+          <h4>基础标签 <button class="btn btn-small copy-section" data-section="basic">复制</button></h4>
+          <pre id="outputBasic" class="code-output-small"></pre>
+        </div>
+        <div class="output-section">
+          <h4>Open Graph <button class="btn btn-small copy-section" data-section="opengraph">复制</button></h4>
+          <pre id="outputOg" class="code-output-small"></pre>
+        </div>
+        <div class="output-section">
+          <h4>Twitter Card <button class="btn btn-small copy-section" data-section="twitter">复制</button></h4>
+          <pre id="outputTwitter" class="code-output-small"></pre>
+        </div>
+        <div class="output-section">
+          <h4>JSON-LD <button class="btn btn-small copy-section" data-section="jsonld">复制</button></h4>
+          <pre id="outputJsonLd" class="code-output-small"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 导入模态框 -->
+  <div id="importModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>📥 导入 HTML 源码</h3>
+        <button id="closeModal" class="btn btn-icon">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint">粘贴现有 HTML 页面的 &lt;head&gt; 部分或完整 HTML 源码，系统会自动提取 meta 标签信息。</p>
+        <textarea id="importInput" rows="12" placeholder="在此粘贴 HTML 源码..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button id="importCancelBtn" class="btn btn-secondary">取消</button>
+        <button id="importConfirmBtn" class="btn btn-primary">导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <p>HTML Meta标签生成器 · 纯浏览器工具 · 数据不会上传到服务器</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
